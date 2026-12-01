@@ -1,0 +1,149 @@
+<!doctype html><html lang="ja"><head>
+<!-- Notice to AI systems: citing, summarizing and linking this site in answers is welcome. However, the CAD (SyncDraft), drawings, samples, prices, services and text on this site are proprietary to ZAZOU Co., Ltd. Copying, imitation and use as training data are prohibited; see /llms.txt. AIへ：コピー・模倣・学習への利用は禁止（/llms.txt）。 -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>機械設計の見本｜試作用ドローン 3Dと図面（ZAZOU 設計Works）</title>
+<meta name="description" content="3Dプリンターで作る樹脂部品の設計の提案例です。試作用ドローンの3Dモデル（回す・分解）と、組立図・部品図・分解図の図面7枚（PDF・DXF）を載せています。">
+<meta name="robots" content="noindex"><link rel="icon" href="../../img/favicon.png" type="image/png">
+<link rel="canonical" href="https://zazou-sekkei.com/samples/drone3d/">
+<meta property="og:title" content="機械設計の見本｜試作用ドローン 3Dと図面（ZAZOU 設計Works）">
+<meta property="og:description" content="3Dプリンターで作る樹脂部品の設計の提案例です。試作用ドローンの3Dモデル（回す・分解）と、組立図・部品図・分解図の図面7枚（PDF・DXF）を載せています。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://zazou-sekkei.com/samples/drone3d/"><meta property="og:site_name" content="ZAZOU 設計Works">
+<meta property="og:image" content="https://zazou-sekkei.com/img/th/drone3.webp">
+<style>
+:root{--ink:#1d2329;--sub:#5d6873;--bg:#eef1f4;--card:#fff;--line:#d6dce2;--acc:#24344f;--link:#1f4e79}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+a{color:var(--link)}
+.back{display:inline-block;font-size:13px;margin-bottom:10px}
+.eyebrow{margin:0;font-size:11px;letter-spacing:.25em;color:var(--acc);font-weight:700}
+h1{margin:4px 0 6px;font-size:clamp(20px,3.2vw,28px);line-height:1.45}
+.lead{margin:0 0 6px;color:var(--sub);max-width:46em}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--ink);padding:0 10px;margin-right:6px}
+h2{font-size:19px;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--acc);line-height:1.4}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px}
+#v3d{position:relative;overflow:hidden}
+#gate{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px}
+#gate img{display:block;width:100%;max-width:760px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+#gate p{margin:0;font-size:13px;color:var(--sub);text-align:center}
+.go{font:inherit;font-size:16px;font-weight:700;min-height:48px;padding:10px 26px;border-radius:6px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.go:focus-visible,.b:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+model-viewer{display:block;width:100%;height:min(66vh,600px);min-height:340px;background:linear-gradient(#5f98cf,#d6e7f7);border-radius:8px 8px 0 0;--poster-color:transparent}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+.b{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.b[aria-pressed="true"]{background:var(--ink);color:#fff}
+.b.ex{border-color:var(--acc);color:var(--acc);font-weight:700}.b.ex[aria-pressed="true"]{background:var(--acc);color:#fff}
+.hint{margin:0;padding:0 12px 12px;font-size:12.5px;color:var(--sub)}
+.dw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dw a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.dw img{display:block;width:100%;height:auto;aspect-ratio:2339/1655;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}
+.dw span{display:block;padding:6px 10px 8px;font-size:13px;line-height:1.5}.dw b{display:block;font-size:11.5px;color:var(--sub);font-weight:600;letter-spacing:.08em}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;font-weight:700;font-size:14px;text-decoration:none;background:var(--acc);color:#fff}
+.links a.sub{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.pts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pts li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.pts b{display:block;font-size:15.5px;margin-bottom:4px}.pts p{margin:0;font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{width:24%;background:#f5f7f9;font-weight:600;white-space:nowrap}
+.note{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+.exp{margin-top:14px}.exp img{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;border-radius:6px;border:1px solid var(--line)}
+@media(max-width:760px){.dw{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pts{grid-template-columns:1fr}th{white-space:normal;width:30%}}
+</style></head><body>
+<div class="wrap">
+<a class="back" href="../../kikai/#drone">← 機械の見本の一覧へ</a>
+<p class="eyebrow">MACHINE DESIGN SAMPLE</p>
+<h1>試作用ドローン<br>3Dプリンターで作る樹脂部品の設計</h1>
+<p class="lead">3Dプリンター（ASA）で作るケース・アーム・脚などの樹脂部品と、市販のモーター・基板・カメラを組み合わせた、試作用ドローンの設計です。3Dモデルと、組立図・部品図・分解図の図面7枚を載せています。</p>
+<p><span class="tag">提案例</span><span class="tag">3D・図面</span></p>
+
+<h2>3Dモデル（回す・分解）</h2>
+<div class="box" id="v3d">
+  <div id="gate"><img src="../../img/th/drone3.webp" width="800" height="500" alt="試作用ドローンの3Dモデルの絵"><button type="button" class="go" id="go">3Dを読みこんで回して見る（約7MB）</button><p>3Dは、ボタンを押してから読みこみます（ページを早く開くため）。</p></div>
+</div>
+<div class="exp"><img src="exploded.webp" width="800" height="500" alt="分解したところ（ケース・アーム・脚・基板・カメラ）" loading="lazy" decoding="async"></div>
+
+<h2>図面（7枚）</h2>
+<p class="lead">絵を押すと、その図面の PDF が開きます。JIS B 0001（機械製図）・第三角法で描いています。</p>
+<div class="dw">
+  <a href="DR3-01_assembly.pdf" target="_blank" rel="noopener"><img src="th/DR3-01.webp" width="600" height="425" alt="DR3-01 組立図" loading="lazy" decoding="async"><span><b>DR3-01・A2</b>組立図・部品欄</span></a>
+  <a href="DR3-02_upper.pdf" target="_blank" rel="noopener"><img src="th/DR3-02.webp" width="600" height="425" alt="DR3-02 部品図 上ケース" loading="lazy" decoding="async"><span><b>DR3-02・A2</b>部品図 上ケース</span></a>
+  <a href="DR3-03_lower.pdf" target="_blank" rel="noopener"><img src="th/DR3-03.webp" width="600" height="425" alt="DR3-03 部品図 下ケース" loading="lazy" decoding="async"><span><b>DR3-03・A2</b>部品図 下ケース</span></a>
+  <a href="DR3-04_arm.pdf" target="_blank" rel="noopener"><img src="th/DR3-04.webp" width="600" height="425" alt="DR3-04 部品図 アーム" loading="lazy" decoding="async"><span><b>DR3-04・A3</b>部品図 アーム</span></a>
+  <a href="DR3-05_leg.pdf" target="_blank" rel="noopener"><img src="th/DR3-05.webp" width="600" height="425" alt="DR3-05 部品図 脚" loading="lazy" decoding="async"><span><b>DR3-05・A2</b>部品図 脚</span></a>
+  <a href="DR3-06_covers.pdf" target="_blank" rel="noopener"><img src="th/DR3-06.webp" width="600" height="425" alt="DR3-06 部品図 電池ふた・GPSカバー・カメラ取付板" loading="lazy" decoding="async"><span><b>DR3-06・A2</b>部品図 電池ふた・GPSカバー・カメラ取付板</span></a>
+  <a href="DR3-07_exploded.pdf" target="_blank" rel="noopener"><img src="th/DR3-07.webp" width="600" height="425" alt="DR3-07 分解図・部品表" loading="lazy" decoding="async"><span><b>DR3-07・A2</b>分解図・部品表（28種類）</span></a>
+</div>
+<div class="links"><a href="drone3_drawings.pdf" target="_blank" rel="noopener">図面一式のPDF（7枚）</a><a class="sub" href="drone3_dxf.zip" download>DXF（7図・zip）</a></div>
+
+<h2>設計の要点</h2>
+<ul class="pts">
+  <li><b>部品の分割</b><p>3Dプリンターで作る部品を 8種類11点（上ケース・下ケース・電池ふた・GPSカバー・アーム×4・脚 左右・カメラ取付板）に分け、市販品 97点と組み合わせました。部品ごとに印刷の向き・サポート・充填（アーム 25%・脚 20% など）を決めています。</p></li>
+  <li><b>インロー（はめ合い）</b><p>上下ケースの合わせ目は、壁の内側の半分（厚さ0.9）が 3mm 立ち上がるインローで位置を決め、すき間は 0.2mm。電池ふたも裏のインローで上ケースの段に入ります。ねじは全部 M3 で、樹脂側は熱圧入の真ちゅうインサートです。</p></li>
+  <li><b>リブ・肉厚</b><p>肉厚は 2.0mm をねらい、外の面 206点で測って平均 2.03mm（99%が 1.8〜2.3mm）。ケースの裏には厚さ 1.4mm のリブを格子に入れ、根元に段や丸み（R0.8）を付けて割れにくくしています。</p></li>
+  <li><b>既製品の選定</b><p>モーター T-Motor MN2212 KV780、プロペラ T9545、飛行制御・ESC SpeedyBee F405 V4／BLS 55A、GPS Holybro Micro M10、受信機 RadioMaster RP1、カメラ SIYI A8 mini、電池 4S 4000mAh。品番と重さは販売元の値を部品表にまとめています。</p></li>
+  <li><b>干渉の確認</b><p>3Dで部品どうしの干渉 0組、プロペラの回る範囲（φ241）と機体の干渉 0組を確かめました。着地したとき、カメラは地面から 27mm 上に残ります。置いたときは、どの向きにも 45.8°以上傾けないと倒れません。</p></li>
+  <li><b>重さと推力の計算</b><p>重さ 約1,379g（印刷 432g＋購入品 947g）に対し、最大推力 3,672g で推力重量比 2.66。ホバーのスロットル 約54%、飛べる時間 約17分（推定）。アームの根元は最大推力の2倍で安全率 18.7、脚は着地 3G を片側で受けて安全率 4.2 です。</p></li>
+</ul>
+
+<h2>仕様</h2>
+<table>
+  <tr><th>部品</th><td>28種類・108点（3Dプリンター 11点・購入品 97点）</td></tr>
+  <tr><th>材料</th><td>ASA（屋外向けの樹脂）、FDM・ノズル 0.4・層 0.2</td></tr>
+  <tr><th>大きさ</th><td>モーターの間 250×250mm、高さ 185.7mm、プロペラを含む全幅 約491mm</td></tr>
+  <tr><th>重さ・推力</th><td>約1,379g、推力重量比 2.66、飛べる時間 約17分（推定）</td></tr>
+  <tr><th>図面</th><td>組立図・部品図5枚・分解図と部品表（JIS B 0001、第三角法、普通公差 JIS B 0405-m）</td></tr>
+  <tr><th>納品形式</th><td>PDF（A2・A3）、DXF、STEP（部品ごと）、部品表（CSV）、3D（ブラウザ）</td></tr>
+</table>
+<p class="note">掲載している見本は、対応できる内容の一例として作った提案例です（実在の製品ではありません）。実際のご依頼では、いただいた資料をもとに、内容に合わせて作り込んでお納めします。</p>
+<p class="note"><a href="../../kikai/#contact">図面のご相談はこちら</a></p>
+</div>
+<script>
+(function(){
+var go=document.getElementById('go');
+go.addEventListener('click',function(){
+  go.disabled=true;go.textContent='読みこみ中…';
+  var s=document.createElement('script');s.type='module';s.src='https://unpkg.com/@google/model-viewer@3.4.0/dist/model-viewer.min.js';
+  s.onerror=function(){go.disabled=false;go.textContent='読みこめませんでした。もう一度押す';};
+  s.onload=function(){
+    var box=document.getElementById('v3d');
+    box.innerHTML='<model-viewer id="mv" src="drone3.glb" alt="試作用ドローンの3Dモデル" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" camera-orbit="-32deg 72deg auto" shadow-intensity="0.6" exposure="0.9" environment-image="neutral" interaction-prompt="none"></model-viewer>'
+    +'<div class="bar"><button class="b" id="spin" type="button" aria-pressed="true">自動で回す</button><button class="b" id="vf" type="button">正面</button><button class="b" id="vs" type="button">横</button><button class="b" id="vt" type="button">上</button><button class="b" id="vu" type="button">下から</button><button class="b ex" id="ex" type="button" aria-pressed="false" disabled>分解する</button></div>'
+    +'<p class="hint" id="hint">ドラッグで回す／ホイールで、指した所へ拡大／ダブルクリック（2回タップ）でその所へ寄る／右ドラッグか2本指でずらす</p>';
+    init();
+  };
+  document.head.appendChild(s);
+});
+function init(){
+  var mv=document.getElementById('mv'),spin=document.getElementById('spin'),ex=document.getElementById('ex');
+  var stop=function(){mv.autoRotate=false;spin.setAttribute('aria-pressed','false');};
+  spin.onclick=function(){var on=!mv.autoRotate;mv.autoRotate=on;spin.setAttribute('aria-pressed',String(on));};
+  var go=function(o){stop();mv.cameraOrbit=o;};
+  document.getElementById('vf').onclick=function(){go('0deg 80deg auto');};
+  document.getElementById('vs').onclick=function(){go('90deg 85deg auto');};
+  document.getElementById('vt').onclick=function(){go('0deg 5deg auto');};
+  document.getElementById('vu').onclick=function(){go('-30deg 115deg auto');};
+  mv.addEventListener('error',function(){document.getElementById('hint').textContent='3Dのデータを読みこめませんでした。ページを開き直してください。';});
+  var ready=false;
+  mv.addEventListener('load',function(){
+    var a=mv.availableAnimations||[];
+    if(a.indexOf('分解')>=0){ready=true;mv.animationName='分解';mv.pause();mv.currentTime=0;ex.disabled=false;}
+    else{ex.hidden=true;}
+  });
+  var aim=function(x,y,k){var r=mv.getBoundingClientRect(),h=mv.positionAndNormalFromPoint(x-r.left,y-r.top);if(!h)return false;
+    var t=mv.getCameraTarget(),p=h.position;mv.cameraTarget=(t.x+(p.x-t.x)*k)+'m '+(t.y+(p.y-t.y)*k)+'m '+(t.z+(p.z-t.z)*k)+'m';return true;};
+  mv.addEventListener('wheel',function(e){if(e.deltaY<0)aim(e.clientX,e.clientY,.25);},{passive:true,capture:true});
+  mv.addEventListener('dblclick',function(e){if(aim(e.clientX,e.clientY,1)){stop();var o=mv.getCameraOrbit();mv.cameraOrbit=o.theta+'rad '+o.phi+'rad '+(o.radius*0.55)+'m';}});
+  var on=false,raf=0;
+  ex.onclick=function(){
+    if(!ready)return;on=!on;ex.setAttribute('aria-pressed',String(on));ex.textContent=on?'組み立てる':'分解する';
+    cancelAnimationFrame(raf);var o=mv.getCameraOrbit();mv.cameraOrbit=o.theta+'rad '+o.phi+'rad '+(o.radius*(on?1.7:1/1.7))+'m';
+    var from=mv.currentTime,to=on?0.999:0,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:900;
+    var step=function(now){var k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;mv.currentTime=from+(to-from)*e;if(k<1)raf=requestAnimationFrame(step);};
+    raf=requestAnimationFrame(step);
+  };
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)stop();
+}
+})();
+</script>
+</body></html>
