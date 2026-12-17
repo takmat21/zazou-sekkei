@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>木造2階建て 現況図と3D</title>
+<meta name="description" content="図面のない木造2階建てを、2階の実測と正面の写真1枚から立体に起こし、平面図・立面図・外観図を出した見本です。指やマウスで回して見られます。">
+
+
+<style>
+:root{--ink:#131417;--sub:#56666b;--line:#d9e1e3;--bg:#eef3f4;--main:#0b3bf5;--panel:#ffffff;--mea:#2e9c6a;--pho:#2f6fd0;--est:#e08a2e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px}
+h1{font-size:17px;margin:0;line-height:1.4}
+header p{margin:2px 0 0;font-size:12.5px;color:var(--sub);line-height:1.55}
+#stage{flex:1;min-height:0;position:relative;touch-action:none;background:linear-gradient(#cfe3ee 0%,#e9f1f3 55%,#f3f1ea 100%)}
+canvas{display:block;width:100%;height:100%}
+.bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(238,243,244,.96) 45%)}
+button,.dl{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid var(--main);background:var(--panel);color:var(--main);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.on{background:var(--main);color:#fff}
+.dl{background:var(--main);color:#fff}
+.hint{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(29,42,46,.82);color:#fff;font-size:13px;padding:6px 14px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.legend{position:absolute;top:10px;left:12px;background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.7;display:none;max-width:min(78vw,300px)}
+.legend b{display:block;font-size:13px;margin-bottom:2px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:14px;color:var(--sub)}
+body.shot header,body.shot .bar,body.shot .hint{display:none}
+</style>
+
+
+
+
+
+
+<style id="z3d-gate-css">#z3d-gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 16px;background:#eef1f4;text-align:center;font-family:"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;color:#1d2329}#z3d-gate img{display:block;width:min(720px,92vw);height:auto;aspect-ratio:8/5;object-fit:cover;border:1px solid #d6dce2;border-radius:8px;background:#fff}#z3d-gate p{margin:0;font-size:14px;color:#5d6873;max-width:34em}#z3d-gate button{font:inherit;font-size:16px;font-weight:700;min-height:48px;padding:10px 28px;border-radius:6px;border:0;background:#24344f;color:#fff;cursor:pointer}#z3d-gate button:focus-visible{outline:3px solid #24344f;outline-offset:3px}</style></head>
+<body>
+<header>
+  <h1>3Dモデルと図面の見本｜木造2階建ての現況図</h1>
+  <p>図面のない建物を、2階の実測と正面の写真1枚から立体に起こし、そこから平面図・立面図・外観図を出しています。指やマウスで回して見られます。（見本用の建物です。間口 3,640 × 奥行 9,100mm）</p>
+</header>
+<div id="stage">
+  <div class="hint" id="hint">ドラッグで回す ／ ホイール・2本指で拡大</div>
+  <div class="legend" id="legend"><b>どこが実測で、どこが推定か</b>
+    <div><i style="background:var(--mea)"></i>実測（2階の室内寸法）</div>
+    <div><i style="background:var(--pho)"></i>写真から割り出し（正面）</div>
+    <div><i style="background:var(--est)"></i>推定（隣地側の3面と屋根）</div>
+  </div>
+  <div id="err">この端末では3Dを表示できませんでした。パソコンのブラウザでお試しください。</div>
+  <div class="bar">
+    <button type="button" data-v="iso" class="on">外観</button>
+    <button type="button" data-v="front">正面</button>
+    <button type="button" data-v="plan">2階の間取り</button>
+    <button type="button" id="basis">実測と推定</button>
+    <button type="button" id="spin">自動で回す</button>
+    <a class="dl" href="genkyozu_3d.pdf" target="_blank" rel="noopener">図面（PDF・1枚）</a>
+  </div>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<div id="z3d-gate"><img src="../../img/th/mokuzo.webp" width="800" height="500" alt="3Dの見本の絵（押すと回して見られる3Dを読みこみます）"><button type="button" id="z3d-go" disabled>3Dを読みこんでいます…</button><p>3Dは、ボタンを押してから読みこみます（ページを早く開くため）。<br>図面のPDFは、3Dを読みこんだ後の下のボタンから開けます。</p></div><script>(function(){var b=document.getElementById("z3d-go");if(!b)return;(function(){b.disabled=true;b.textContent="読みこみ中…";var s=document.createElement("script");s.type="module";s.src="viewer.js?v=1127";s.onload=function(){var g=document.getElementById("z3d-gate");if(g)g.remove();};s.onerror=function(){b.disabled=false;b.textContent="3Dを読みこめませんでした。ページを開き直してください";};document.body.appendChild(s);})();})();</script>
+</body>
+</html>
