@@ -1,0 +1,102 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>試作用ドローン 3Dモデル</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+:root{--ink:#1d2329;--sub:#5d6873;--bg:#eef1f4;--card:#fff;--line:#d6dce2;--acc:#24344f;--link:#1f4e79}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+a{color:var(--link)}
+.back{display:inline-block;font-size:13px;margin-bottom:10px}
+.eyebrow{margin:0;font-size:11px;letter-spacing:.25em;color:var(--acc);font-weight:700}
+h1{margin:4px 0 6px;font-size:clamp(20px,3.2vw,28px);line-height:1.45}
+.lead{margin:0 0 6px;color:var(--sub);max-width:46em}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--ink);padding:0 10px;margin-right:6px}
+h2{font-size:19px;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--acc);line-height:1.4}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px}
+#v3d{position:relative;overflow:hidden}
+#gate{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px}
+#gate img{display:block;width:100%;max-width:760px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+#gate p{margin:0;font-size:13px;color:var(--sub);text-align:center}
+.go{font:inherit;font-size:16px;font-weight:700;min-height:48px;padding:10px 26px;border-radius:6px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.go:focus-visible,.b:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+model-viewer{display:block;width:100%;height:min(66vh,600px);min-height:340px;background:linear-gradient(#5f98cf,#d6e7f7);border-radius:8px 8px 0 0;--poster-color:transparent}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+.b{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.b[aria-pressed="true"]{background:var(--ink);color:#fff}
+.b.ex{border-color:var(--acc);color:var(--acc);font-weight:700}.b.ex[aria-pressed="true"]{background:var(--acc);color:#fff}
+.hint{margin:0;padding:0 12px 12px;font-size:12.5px;color:var(--sub)}
+.dw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dw a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.dw img{display:block;width:100%;height:auto;aspect-ratio:2339/1655;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}
+.dw span{display:block;padding:6px 10px 8px;font-size:13px;line-height:1.5}.dw b{display:block;font-size:11.5px;color:var(--sub);font-weight:600;letter-spacing:.08em}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;font-weight:700;font-size:14px;text-decoration:none;background:var(--acc);color:#fff}
+.links a.sub{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.pts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pts li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.pts b{display:block;font-size:15.5px;margin-bottom:4px}.pts p{margin:0;font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{width:24%;background:#f5f7f9;font-weight:600;white-space:nowrap}
+.note{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+.exp{margin-top:14px}.exp img{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;border-radius:6px;border:1px solid var(--line)}
+@media(max-width:760px){.dw{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pts{grid-template-columns:1fr}th{white-space:normal;width:30%}}
+</style></head><body>
+<div class="wrap">
+<h1>試作用ドローン 3Dモデル</h1>
+<p class="lead">3Dプリンター（ASA）で作る樹脂部品と、市販のモーター・基板・カメラを組み合わせた試作用ドローンの3Dモデルです。回す・寄る・分解ができます。</p>
+<div class="box" id="v3d">
+  <div id="gate"><img src="../../img/th/drone3.webp" width="800" height="500" alt="試作用ドローンの3Dモデルの絵"><button type="button" class="go" id="go" disabled>3Dを読みこんでいます（約7MB）…</button></div>
+</div>
+<div class="links"><a href="drone3_drawings.pdf" target="_blank" rel="noopener noreferrer">図面一式のPDF（7枚）</a><a class="sub" href="drone3_dxf.zip" download>DXF（7図・zip）</a></div>
+</div>
+<script>
+(function(){
+var go=document.getElementById('go');
+(function(){
+  go.disabled=true;go.textContent='読みこみ中…';
+  var s=document.createElement('script');s.type='module';s.src='https://unpkg.com/@google/model-viewer@3.4.0/dist/model-viewer.min.js';
+  s.onerror=function(){go.disabled=false;go.textContent='読みこめませんでした。もう一度押す';};
+  s.onload=function(){
+    var box=document.getElementById('v3d');
+    box.innerHTML='<model-viewer id="mv" src="drone3.glb" alt="試作用ドローンの3Dモデル" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" camera-orbit="-32deg 72deg auto" shadow-intensity="0.6" exposure="0.9" environment-image="neutral" interaction-prompt="none"></model-viewer>'
+    +'<div class="bar"><button class="b" id="spin" type="button" aria-pressed="true">自動で回す</button><button class="b" id="vf" type="button">正面</button><button class="b" id="vs" type="button">横</button><button class="b" id="vt" type="button">上</button><button class="b" id="vu" type="button">下から</button><button class="b ex" id="ex" type="button" aria-pressed="false" disabled>分解する</button></div>'
+    +'<p class="hint" id="hint">ドラッグで回す／ホイールで、指した所へ拡大／ダブルクリック（2回タップ）でその所へ寄る／右ドラッグか2本指でずらす</p>';
+    init();
+  };
+  document.head.appendChild(s);
+})();
+function init(){
+  var mv=document.getElementById('mv'),spin=document.getElementById('spin'),ex=document.getElementById('ex');
+  var stop=function(){mv.autoRotate=false;spin.setAttribute('aria-pressed','false');};
+  spin.onclick=function(){var on=!mv.autoRotate;mv.autoRotate=on;spin.setAttribute('aria-pressed',String(on));};
+  var go=function(o){stop();mv.cameraOrbit=o;};
+  document.getElementById('vf').onclick=function(){go('0deg 80deg auto');};
+  document.getElementById('vs').onclick=function(){go('90deg 85deg auto');};
+  document.getElementById('vt').onclick=function(){go('0deg 5deg auto');};
+  document.getElementById('vu').onclick=function(){go('-30deg 115deg auto');};
+  mv.addEventListener('error',function(){document.getElementById('hint').textContent='3Dのデータを読みこめませんでした。ページを開き直してください。';});
+  var ready=false;
+  mv.addEventListener('load',function(){
+    var a=mv.availableAnimations||[];
+    if(a.indexOf('分解')>=0){ready=true;mv.animationName='分解';mv.pause();mv.currentTime=0;ex.disabled=false;}
+    else{ex.hidden=true;}
+  });
+  var aim=function(x,y,k){var r=mv.getBoundingClientRect(),h=mv.positionAndNormalFromPoint(x-r.left,y-r.top);if(!h)return false;
+    var t=mv.getCameraTarget(),p=h.position;mv.cameraTarget=(t.x+(p.x-t.x)*k)+'m '+(t.y+(p.y-t.y)*k)+'m '+(t.z+(p.z-t.z)*k)+'m';return true;};
+  mv.addEventListener('wheel',function(e){if(e.deltaY<0)aim(e.clientX,e.clientY,.25);},{passive:true,capture:true});
+  mv.addEventListener('dblclick',function(e){if(aim(e.clientX,e.clientY,1)){stop();var o=mv.getCameraOrbit();mv.cameraOrbit=o.theta+'rad '+o.phi+'rad '+(o.radius*0.55)+'m';}});
+  var on=false,raf=0;
+  ex.onclick=function(){
+    if(!ready)return;on=!on;ex.setAttribute('aria-pressed',String(on));ex.textContent=on?'組み立てる':'分解する';
+    cancelAnimationFrame(raf);var o=mv.getCameraOrbit();mv.cameraOrbit=o.theta+'rad '+o.phi+'rad '+(o.radius*(on?1.7:1/1.7))+'m';
+    var from=mv.currentTime,to=on?0.999:0,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:900;
+    var step=function(now){var k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;mv.currentTime=from+(to-from)*e;if(k<1)raf=requestAnimationFrame(step);};
+    raf=requestAnimationFrame(step);
+  };
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)stop();
+}
+})();
+</script>
+</body></html>
