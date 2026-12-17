@@ -1,7 +1,12 @@
 <!doctype html><html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>試作用ドローン 3Dモデル</title>
+<title>試作用ドローン 3Dと図面</title>
+<meta name="description" content="3Dプリンターで作る樹脂部品の設計の提案例です。試作用ドローンの3Dモデル（回す・分解）と、組立図・部品図・分解図の図面7枚（PDF・DXF）を載せています。">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+
+
+
+
 <style>
 :root{--ink:#1d2329;--sub:#5d6873;--bg:#eef1f4;--card:#fff;--line:#d6dce2;--acc:#24344f;--link:#1f4e79}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -44,12 +49,50 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 @media(max-width:760px){.dw{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pts{grid-template-columns:1fr}th{white-space:normal;width:30%}}
 </style></head><body>
 <div class="wrap">
-<h1>試作用ドローン 3Dモデル</h1>
-<p class="lead">3Dプリンター（ASA）で作る樹脂部品と、市販のモーター・基板・カメラを組み合わせた試作用ドローンの3Dモデルです。回す・寄る・分解ができます。</p>
+<p class="eyebrow">MACHINE DESIGN SAMPLE</p>
+<h1>試作用ドローン<br>3Dプリンターで作る樹脂部品の設計</h1>
+<p class="lead">3Dプリンター（ASA）で作るケース・アーム・脚などの樹脂部品と、市販のモーター・基板・カメラを組み合わせた、試作用ドローンの設計です。3Dモデルと、組立図・部品図・分解図の図面7枚を載せています。</p>
+<p><span class="tag">提案例</span><span class="tag">3D・図面</span></p>
+
+<h2>3Dモデル（回す・分解）</h2>
 <div class="box" id="v3d">
-  <div id="gate"><img src="../../img/th/drone3.webp" width="800" height="500" alt="試作用ドローンの3Dモデルの絵"><button type="button" class="go" id="go" disabled>3Dを読みこんでいます（約7MB）…</button></div>
+  <div id="gate"><img src="../../img/th/drone3.webp" width="800" height="500" alt="試作用ドローンの3Dモデルの絵"><button type="button" class="go" id="go">3Dを読みこんでいます（約7MB）…</button></div>
 </div>
-<div class="links"><a href="drone3_drawings.pdf" target="_blank" rel="noopener noreferrer">図面一式のPDF（7枚）</a><a class="sub" href="drone3_dxf.zip" download>DXF（7図・zip）</a></div>
+<div class="exp"><img src="exploded.webp" width="800" height="500" alt="分解したところ（ケース・アーム・脚・基板・カメラ）" loading="lazy" decoding="async"></div>
+
+<h2>図面（7枚）</h2>
+<p class="lead">絵を押すと、その図面の PDF が開きます。JIS B 0001（機械製図）・第三角法で描いています。</p>
+<div class="dw">
+  <a href="DR3-01_assembly.pdf" target="_blank" rel="noopener"><img src="th/DR3-01.webp" width="600" height="425" alt="DR3-01 組立図" loading="lazy" decoding="async"><span><b>DR3-01・A2</b>組立図・部品欄</span></a>
+  <a href="DR3-02_upper.pdf" target="_blank" rel="noopener"><img src="th/DR3-02.webp" width="600" height="425" alt="DR3-02 部品図 上ケース" loading="lazy" decoding="async"><span><b>DR3-02・A1</b>部品図 上ケース（断面・詳細）</span></a>
+  <a href="DR3-03_lower.pdf" target="_blank" rel="noopener"><img src="th/DR3-03.webp" width="600" height="425" alt="DR3-03 部品図 下ケース" loading="lazy" decoding="async"><span><b>DR3-03・A1</b>部品図 下ケース（断面・詳細）</span></a>
+  <a href="DR3-04_arm.pdf" target="_blank" rel="noopener"><img src="th/DR3-04.webp" width="600" height="425" alt="DR3-04 部品図 アーム" loading="lazy" decoding="async"><span><b>DR3-04・A2</b>部品図 アーム</span></a>
+  <a href="DR3-05_leg.pdf" target="_blank" rel="noopener"><img src="th/DR3-05.webp" width="600" height="425" alt="DR3-05 部品図 脚" loading="lazy" decoding="async"><span><b>DR3-05・A2</b>部品図 脚</span></a>
+  <a href="DR3-06_covers.pdf" target="_blank" rel="noopener"><img src="th/DR3-06.webp" width="600" height="425" alt="DR3-06 部品図 電池ふた・GPSカバー・カメラ取付板" loading="lazy" decoding="async"><span><b>DR3-06・A1</b>部品図 電池ふた・GPSカバー・カメラ取付板</span></a>
+  <a href="DR3-07_exploded.pdf" target="_blank" rel="noopener"><img src="th/DR3-07.webp" width="600" height="425" alt="DR3-07 分解図・部品表" loading="lazy" decoding="async"><span><b>DR3-07・A2</b>分解図・部品表（28種類）</span></a>
+</div>
+<div class="links"><a href="drone3_drawings.pdf" target="_blank" rel="noopener">図面一式のPDF（7枚）</a><a class="sub" href="drone3_dxf.zip" download>DXF（7図・zip）</a></div>
+
+<h2>設計の要点</h2>
+<ul class="pts">
+  <li><b>部品の分割</b><p>3Dプリンターで作る部品を 8種類11点（上ケース・下ケース・電池ふた・GPSカバー・アーム×4・脚 左右・カメラ取付板）に分け、市販品 97点と組み合わせました。部品ごとに印刷の向き・サポート・充填（アーム 25%・脚 20% など）を決めています。</p></li>
+  <li><b>インロー（はめ合い）</b><p>上下ケースの合わせ目は、壁の内側の半分（厚さ0.9）が 3mm 立ち上がるインローで位置を決め、すき間は 0.2mm。電池ふたも裏のインローで上ケースの段に入ります。ねじは全部 M3 で、樹脂側は熱圧入の真ちゅうインサートです。</p></li>
+  <li><b>リブ・肉厚</b><p>肉厚は 2.0mm をねらい、外の面 206点で測って平均 2.03mm（99%が 1.8〜2.3mm）。ケースの裏には厚さ 1.4mm のリブを格子に入れ、根元に段や丸み（R0.8）を付けて割れにくくしています。</p></li>
+  <li><b>既製品の選定</b><p>モーター T-Motor MN2212 KV780、プロペラ T9545、飛行制御・ESC SpeedyBee F405 V4／BLS 55A、GPS Holybro Micro M10、受信機 RadioMaster RP1、カメラ SIYI A8 mini、電池 4S 4000mAh。品番と重さは販売元の値を部品表にまとめています。</p></li>
+  <li><b>干渉の確認</b><p>3Dで部品どうしの干渉 0組、プロペラの回る範囲（φ241）と機体の干渉 0組を確かめました。着地したとき、カメラは地面から 27mm 上に残ります。置いたときは、どの向きにも 45.8°以上傾けないと倒れません。</p></li>
+  <li><b>重さと推力の計算</b><p>重さ 約1,379g（印刷 432g＋購入品 947g）に対し、最大推力 3,672g で推力重量比 2.66。ホバーのスロットル 約54%、飛べる時間 約17分（推定）。アームの根元は最大推力の2倍で安全率 18.7、脚は着地 3G を片側で受けて安全率 4.2 です。</p></li>
+</ul>
+
+<h2>仕様</h2>
+<table>
+  <tr><th>部品</th><td>28種類・108点（3Dプリンター 11点・購入品 97点）</td></tr>
+  <tr><th>材料</th><td>ASA（屋外向けの樹脂）、FDM・ノズル 0.4・層 0.2</td></tr>
+  <tr><th>大きさ</th><td>モーターの間 250×250mm、高さ 185.7mm、プロペラを含む全幅 約491mm</td></tr>
+  <tr><th>重さ・推力</th><td>約1,379g、推力重量比 2.66、飛べる時間 約17分（推定）</td></tr>
+  <tr><th>図面</th><td>組立図・部品図5枚・分解図と部品表（JIS B 0001、第三角法、普通公差 JIS B 0405-m）</td></tr>
+  <tr><th>納品形式</th><td>PDF（A1・A2）、DXF、STEP（部品ごと）、部品表（CSV）、3D（ブラウザ）</td></tr>
+</table>
+<p class="note">掲載している見本は、対応できる内容の一例として作った提案例です（実在の製品ではありません）。実際のご依頼では、いただいた資料をもとに、内容に合わせて作り込んでお納めします。</p>
 </div>
 <script>
 (function(){
@@ -57,7 +100,7 @@ var go=document.getElementById('go');
 (function(){
   go.disabled=true;go.textContent='読みこみ中…';
   var s=document.createElement('script');s.type='module';s.src='https://unpkg.com/@google/model-viewer@3.4.0/dist/model-viewer.min.js';
-  s.onerror=function(){go.disabled=false;go.textContent='読みこめませんでした。もう一度押す';};
+  s.onerror=function(){go.textContent='3Dを読みこめませんでした。ページを開き直してください';};
   s.onload=function(){
     var box=document.getElementById('v3d');
     box.innerHTML='<model-viewer id="mv" src="drone3.glb" alt="試作用ドローンの3Dモデル" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" camera-orbit="-32deg 72deg auto" shadow-intensity="0.6" exposure="0.9" environment-image="neutral" interaction-prompt="none"></model-viewer>'
