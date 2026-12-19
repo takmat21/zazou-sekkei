@@ -1,0 +1,107 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>松村邸 新築工事 3Dと図面</title>
+<meta name="description" content="木造2階建て住宅の意匠図一式の提案例です。室内まで入れる3Dと、配置図・平面図・立面図・断面図・矩計図などの図面7枚（PDF）を載せています。">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+:root{--ink:#1d2329;--sub:#5d6873;--bg:#eef1f4;--card:#fff;--line:#d6dce2;--acc:#24344f;--link:#1f4e79}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+a{color:var(--link)}
+.eyebrow{margin:0;font-size:11px;letter-spacing:.25em;color:var(--acc);font-weight:700}
+h1{margin:4px 0 6px;font-size:clamp(20px,3.2vw,28px);line-height:1.45}
+h1 small{display:block;font-size:.62em;font-weight:600;color:var(--sub)}
+.lead{margin:0 0 6px;color:var(--sub);max-width:46em}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--ink);padding:0 10px;margin-right:6px}
+h2{font-size:19px;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--acc);line-height:1.4}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px}
+#v3d{position:relative;overflow:hidden}
+#gate{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px}
+#gate img{display:block;width:100%;max-width:760px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+#gate p{margin:0;font-size:13px;color:var(--sub);text-align:center}
+.go{font:inherit;font-size:16px;font-weight:700;min-height:48px;padding:10px 26px;border-radius:6px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.go:focus-visible,.b:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+#stage{position:relative;width:100%;aspect-ratio:16/10;height:auto;max-height:80vh;min-height:340px;background:linear-gradient(#cfdde6,#eef1ee);border-radius:8px 8px 0 0;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%;outline:none}
+#load{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;font-size:14px;color:var(--sub)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+.b{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.b[aria-pressed="true"]{background:var(--ink);color:#fff}
+.b.ex{border-color:var(--acc);color:var(--acc);font-weight:700}.b.ex[aria-pressed="true"]{background:var(--acc);color:#fff}
+.walk{display:inline-flex;gap:6px;margin-left:auto}.b.mv{min-width:44px;padding:6px 0;font-size:16px;touch-action:none;user-select:none;-webkit-user-select:none}.b.mv:active{background:var(--ink);color:#fff}
+.hint{margin:0;padding:0 12px 12px;font-size:12.5px;color:var(--sub)}
+.pv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pv a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.pv a:first-child{grid-column:1/-1}
+.pv img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#dde3e7}
+.pv span{display:block;padding:6px 10px 8px;font-size:13px;line-height:1.5}
+.dw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dw a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.dw img{display:block;width:100%;height:auto;aspect-ratio:2479/1754;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}
+.dw span{display:block;padding:6px 10px 8px;font-size:13px;line-height:1.5}.dw b{display:block;font-size:11.5px;color:var(--sub);font-weight:600;letter-spacing:.08em}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;font-weight:700;font-size:14px;text-decoration:none;background:var(--acc);color:#fff}
+.pts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pts li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.pts b{display:block;font-size:15.5px;margin-bottom:4px}.pts p{margin:0;font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{width:24%;background:#f5f7f9;font-weight:600;white-space:nowrap}
+.note{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+@media(max-width:760px){.dw{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pv{grid-template-columns:1fr;gap:10px}.pts{grid-template-columns:1fr}th{white-space:normal;width:30%}#stage{aspect-ratio:auto;height:min(60vh,520px)}}
+</style></head><body>
+<div class="wrap">
+<p class="eyebrow">ARCHITECTURAL DESIGN SAMPLE</p>
+<h1>松村邸 新築工事<small>庭に開く LDK のある家</small></h1>
+<p class="lead">幅 10.0m・奥行 5.7m、延べ床面積 95.76㎡ の木造2階建て住宅の提案例です（意匠図一式）。外構・造園の見本（松村邸 外構工事）と同じ家です。室内まで入れる3Dと、図面7枚を載せています。</p>
+<p><span class="tag">提案例</span><span class="tag">3D・図面</span></p>
+
+<h2>3D（回す・歩く・視点を切りかえる）</h2>
+<div class="box" id="v3d">
+  <div id="gate"><img src="th/3d.webp" width="1080" height="675" alt="家の外観の3D"><button type="button" class="go" id="go">3Dを読みこんでいます（約0.1MB）…</button></div>
+</div>
+
+<h2>図面（7枚）</h2>
+<p class="lead">絵を押すと、その図面の PDF が開きます。高さは設計 GL（建物まわりの地面）を ±0 として書いています。</p>
+<div class="dw">
+  <a href="A-01.pdf" target="_blank" rel="noopener"><img src="th/A-01.webp" width="720" height="509" alt="A-01 配置図" loading="lazy" decoding="async"><span><b>A-01・A3</b>配置図 1/100</span></a>
+  <a href="A-02.pdf" target="_blank" rel="noopener"><img src="th/A-02.webp" width="720" height="509" alt="A-02 1階平面図" loading="lazy" decoding="async"><span><b>A-02・A3</b>1階平面図 1/50</span></a>
+  <a href="A-03.pdf" target="_blank" rel="noopener"><img src="th/A-03.webp" width="720" height="509" alt="A-03 2階平面図" loading="lazy" decoding="async"><span><b>A-03・A3</b>2階平面図 1/50</span></a>
+  <a href="A-04.pdf" target="_blank" rel="noopener"><img src="th/A-04.webp" width="720" height="509" alt="A-04 立面図（4面）" loading="lazy" decoding="async"><span><b>A-04・A3</b>立面図（4面） 1/100</span></a>
+  <a href="A-05.pdf" target="_blank" rel="noopener"><img src="th/A-05.webp" width="720" height="509" alt="A-05 断面図（2面）" loading="lazy" decoding="async"><span><b>A-05・A3</b>断面図（2面） 1/100</span></a>
+  <a href="A-06.pdf" target="_blank" rel="noopener"><img src="th/A-06.webp" width="720" height="509" alt="A-06 矩計図" loading="lazy" decoding="async"><span><b>A-06・A3</b>矩計図 1/40</span></a>
+  <a href="A-07.pdf" target="_blank" rel="noopener"><img src="th/A-07.webp" width="720" height="509" alt="A-07 建具表・仕上表" loading="lazy" decoding="async"><span><b>A-07・A3</b>建具表・仕上表</span></a>
+</div>
+<div class="links"><a href="kenchiku_drawings.pdf" target="_blank" rel="noopener">図面一式のPDF（7枚）</a></div>
+
+<h2>設計の要点</h2>
+<ul class="pts">
+  <li><b>間取り</b><p>1階は LDK・玄関・家事室・トイレ・洗面脱衣・浴室。2階は 主寝室・洋室1・WIC・トイレ・納戸・洋室2。水まわりは北にまとめ、家事室から外へ出られます。</p></li>
+  <li><b>高さ</b><p>1FL＝GL+540、2FL＝GL+3,440、最高高さ GL+7,640。天井高 1F 2,400・2F 2,400・LDK 2,700。基礎の天端は 1FL−164（地面から 376）。</p></li>
+  <li><b>外まわり</b><p>外壁：ガルバリウム鋼板 角波（主屋）、塗り壁（LDK）、南の一部 木目の羽目板、屋根：主屋 ガルバリウム鋼板 立平葺き（片流れ）、LDK 陸屋根（FRP 防水）</p></li>
+  <li><b>3D</b><p>外観・LDK・2階・鳥の目の視点。矢印で室内を歩けます。家は線で描いた軽い形で、スマホでも動きます。</p></li>
+</ul>
+
+<h2>仕様</h2>
+<table>
+  <tr><th>建物</th><td>木造2階建て（在来軸組工法）、建築面積 57.00㎡、延べ床面積 95.76㎡（1階 57.00㎡・2階 38.76㎡）</td></tr>
+  <tr><th>図面</th><td>配置図 1/100、1階平面図 1/50、2階平面図 1/50、立面図（4面） 1/100、断面図（2面） 1/100、矩計図 1/40、建具表・仕上表（A3 で計7枚）</td></tr>
+  <tr><th>3D</th><td>ブラウザで回して見る3D（外観・LDK・2階・鳥の目、室内を歩ける）</td></tr>
+  <tr><th>納品形式</th><td>PDF（A3）、3D（ブラウザ）</td></tr>
+</table>
+<p class="note">掲載している見本は、対応できる内容の一例として作った提案例です（実在の案件ではありません）。実際のご依頼では、いただいた資料をもとに、内容に合わせて作り込んでお納めします。</p>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>
+(function(){
+var go=document.getElementById('go');
+function load(){
+  go.disabled=true;go.textContent='読みこみ中…';
+  var s=document.createElement('script');s.type='module';s.src='viewer.js?v=1219';
+  s.onerror=function(){go.disabled=false;go.textContent='読みこめませんでした。もう一度押す';};
+  document.body.appendChild(s);
+}
+load();
+})();
+</script>
+</body></html>
