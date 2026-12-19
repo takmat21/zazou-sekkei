@@ -1,0 +1,118 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>松村邸 外構工事 3Dと図面</title>
+<meta name="description" content="戸建て住宅の外構と庭の提案例です。回して見られる3D、パース5枚、外構平面図・立面図・断面図・詳細図・植栽図などの図面6枚（PDF）を載せています。">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+:root{--ink:#1d2329;--sub:#5d6873;--bg:#eef1f4;--card:#fff;--line:#d6dce2;--acc:#24344f;--link:#1f4e79}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+a{color:var(--link)}
+.eyebrow{margin:0;font-size:11px;letter-spacing:.25em;color:var(--acc);font-weight:700}
+h1{margin:4px 0 6px;font-size:clamp(20px,3.2vw,28px);line-height:1.45}
+h1 small{display:block;font-size:.62em;font-weight:600;color:var(--sub)}
+.lead{margin:0 0 6px;color:var(--sub);max-width:46em}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--ink);padding:0 10px;margin-right:6px}
+h2{font-size:19px;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--acc);line-height:1.4}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px}
+#v3d{position:relative;overflow:hidden}
+#gate{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px}
+#gate img{display:block;width:100%;max-width:760px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+#gate p{margin:0;font-size:13px;color:var(--sub);text-align:center}
+.go{font:inherit;font-size:16px;font-weight:700;min-height:48px;padding:10px 26px;border-radius:6px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.go:focus-visible,.b:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+#stage{position:relative;width:100%;height:min(66vh,600px);min-height:340px;background:linear-gradient(#cfdde6,#eef1ee);border-radius:8px 8px 0 0;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%;outline:none}
+#load{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;font-size:14px;color:var(--sub)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+.b{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.b[aria-pressed="true"]{background:var(--ink);color:#fff}
+.b.ex{border-color:var(--acc);color:var(--acc);font-weight:700}.b.ex[aria-pressed="true"]{background:var(--acc);color:#fff}
+.hint{margin:0;padding:0 12px 12px;font-size:12.5px;color:var(--sub)}
+.pv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pv a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.pv a:first-child{grid-column:1/-1}
+.pv img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#dde3e7}
+.pv span{display:block;padding:6px 10px 8px;font-size:13px;line-height:1.5}
+.dw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dw a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.dw img{display:block;width:100%;height:auto;aspect-ratio:2479/1754;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}
+.dw span{display:block;padding:6px 10px 8px;font-size:13px;line-height:1.5}.dw b{display:block;font-size:11.5px;color:var(--sub);font-weight:600;letter-spacing:.08em}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;font-weight:700;font-size:14px;text-decoration:none;background:var(--acc);color:#fff}
+.pts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pts li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.pts b{display:block;font-size:15.5px;margin-bottom:4px}.pts p{margin:0;font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{width:24%;background:#f5f7f9;font-weight:600;white-space:nowrap}
+.note{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+@media(max-width:760px){.dw{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pv{grid-template-columns:1fr;gap:10px}.pts{grid-template-columns:1fr}th{white-space:normal;width:30%}#stage{height:min(60vh,520px)}}
+</style></head><body>
+<div class="wrap">
+<p class="eyebrow">EXTERIOR &amp; GARDEN DESIGN SAMPLE</p>
+<h1>松村邸 外構工事<small>リビングから眺める、雑木と芝生の庭</small></h1>
+<p class="lead">間口 16m・奥行 14m の敷地に建つ、木造2階建ての外構と庭の提案例です。リビングの前にウッドデッキと芝生の主庭、道路側に雑木の植栽、東側に駐車場（2台）とアプローチを置きました。回して見られる3D、パース5枚、図面6枚を載せています。</p>
+<p><span class="tag">提案例</span><span class="tag">3D・図面</span></p>
+
+<h2>3D（回す・視点を切りかえる）</h2>
+<div class="box" id="v3d">
+  <div id="gate"><img src="pers/bird.webp" width="1080" height="720" alt="外構と庭の全体を上から見た絵"><button type="button" class="go" id="go">3Dを読みこんでいます（約2.1MB）…</button></div>
+</div>
+
+<h2>パース</h2>
+<p class="lead">絵を押すと、大きい絵が開きます。</p>
+<div class="pv">
+  <a href="pers/deck_l.webp" target="_blank" rel="noopener"><img src="pers/deck.webp" width="1080" height="720" alt="リビングから、デッキ越しに主庭を見たパース" loading="lazy" decoding="async"><span>リビングから主庭を見る</span></a>
+  <a href="pers/garden_l.webp" target="_blank" rel="noopener"><img src="pers/garden.webp" width="1080" height="720" alt="芝生の庭から雑木とアプローチを見たパース" loading="lazy" decoding="async"><span>主庭（芝生の庭から雑木とアプローチを見る）</span></a>
+  <a href="pers/road_l.webp" target="_blank" rel="noopener"><img src="pers/road.webp" width="1080" height="720" alt="道路から門まわりとアプローチを見たパース" loading="lazy" decoding="async"><span>道路から（門まわり・アプローチ）</span></a>
+  <a href="pers/dusk_l.webp" target="_blank" rel="noopener"><img src="pers/dusk.webp" width="1080" height="720" alt="夕方、庭の照明がついたところのパース" loading="lazy" decoding="async"><span>夕景（庭の照明）</span></a>
+  <a href="pers/bird_l.webp" target="_blank" rel="noopener"><img src="pers/bird.webp" width="1080" height="720" alt="敷地の全体を斜め上から見たパース" loading="lazy" decoding="async"><span>鳥の目（全体）</span></a>
+</div>
+
+<h2>図面（6枚）</h2>
+<p class="lead">絵を押すと、その図面の PDF が開きます。高さは道路境界の中央を ±0 として書いています。</p>
+<div class="dw">
+  <a href="G-01.pdf" target="_blank" rel="noopener"><img src="th/G-01.webp" width="720" height="509" alt="G-01 外構平面図" loading="lazy" decoding="async"><span><b>G-01・A3</b>外構平面図 1/60</span></a>
+  <a href="G-02.pdf" target="_blank" rel="noopener"><img src="th/G-02.webp" width="720" height="509" alt="G-02 南側立面図" loading="lazy" decoding="async"><span><b>G-02・A3</b>南側立面図（道路側） 1/50</span></a>
+  <a href="G-03.pdf" target="_blank" rel="noopener"><img src="th/G-03.webp" width="720" height="509" alt="G-03 東側立面図と断面図" loading="lazy" decoding="async"><span><b>G-03・A3</b>東側立面図・断面図 1/50</span></a>
+  <a href="G-04.pdf" target="_blank" rel="noopener"><img src="th/G-04.webp" width="720" height="509" alt="G-04 詳細図" loading="lazy" decoding="async"><span><b>G-04・A3</b>詳細図 6か所 1/10〜1/60</span></a>
+  <a href="G-05.pdf" target="_blank" rel="noopener"><img src="th/G-05.webp" width="720" height="509" alt="G-05 植栽図と植栽リスト" loading="lazy" decoding="async"><span><b>G-05・A3</b>植栽図・植栽リスト 1/60</span></a>
+  <a href="G-06.pdf" target="_blank" rel="noopener"><img src="th/G-06.webp" width="720" height="509" alt="G-06 パース5枚" loading="lazy" decoding="async"><span><b>G-06・A3</b>パース（5枚）</span></a>
+</div>
+<div class="links"><a href="gaikou_drawings.pdf" target="_blank" rel="noopener">図面一式のPDF（6枚）</a></div>
+
+<h2>設計の要点</h2>
+<ul class="pts">
+  <li><b>主庭の考え方</b><p>リビングからデッキ、芝生の庭へと続けました。道路側に雑木の株立（アオハダ・ヒメシャラ・アオダモなど）を並べ、手前に芝の広がりを残して奥行きを出しています。デッキの脇に景石と水鉢の見せ場、芝には飛石（丹波石）。下草はギボウシ・クリスマスローズ・フウチソウを群れで植えます。</p></li>
+  <li><b>植栽</b><p>高木 7種8本（アオハダ・ヒメシャラ・アオダモ H3.5、ヤマモミジ H3.0、ジューンベリー・ソヨゴ×2・オリーブ H2.5）、中木 4種5本、低木 5種25株、下草 8種143株。株立の高木は八ツ掛（丸太）、ヤマモミジは二脚鳥居の支柱です。ヤマモミジの紅葉とジューンベリーの花で、季節の差し色をつくります。</p></li>
+  <li><b>高さと排水</b><p>高さは道路境界の中央を ±0 とし、1FL+600、デッキ FH+570、主庭は GL+300〜330 です。水勾配は駐車場 2.0%（道路側へ）、アプローチ 4.1%、芝生の庭 1.0%。雨水は雨水桝と排水管（VU100）で公共桝へ流し、主庭の植栽地に雨水浸透桝 φ300（砕石充填）を置きました。桝の一覧（管底高・勾配）は詳細図に載せています。</p></li>
+  <li><b>境界</b><p>南は木調目隠しフェンス H1400・CB2段（水抜き穴）、西は H1600・CB2段、北と東はアルミ形材フェンス H800・CB2段、駐車場の東は化粧ブロック CB120 1段。背の高い南・西の目隠しフェンスは、風を受けるため、CB の庭側に独立基礎で柱を建てます（メーカーの施工基準による）。CB は土留めとして残します。</p></li>
+  <li><b>デッキと沓脱石</b><p>人工木のデッキ（幅 4.9m・奥行 2.0m）は FH+570、室内の床より 30 低くしました。床板 145×25、根太 アルミ @450 以下、大引 @900 以下を鋼製束と束石で支えます。下は防草シートと化粧砂利。芝へ降りる所に沓脱石 H120、水鉢の石張りへ降りる所に H110 を置きます。</p></li>
+  <li><b>照明</b><p>雑木を下から照らすアップライト 4台、アプローチのポールライト H400 3台、デッキライト 2台、水鉢と景石へのスポットライト 1台。門柱のスリットには LED のライン照明（間接）を入れました。3Dの「夕景」で、灯りの様子を見られます。</p></li>
+</ul>
+
+<h2>仕様</h2>
+<table>
+  <tr><th>敷地</th><td>間口 16.0m × 奥行 14.0m（南側が道路・幅員 6.0m）、木造2階建て（1FL+600）</td></tr>
+  <tr><th>外構</th><td>駐車場 2台（土間コンクリート・スリット）、アプローチ（洗い出し・コンクリート枕木）、門柱 H1500、ウッドデッキ、芝生の主庭、ドライガーデン、サービスヤード・物置</td></tr>
+  <tr><th>植栽</th><td>高木 8本・中木 5本・低木 25株・下草 143株（植栽リストに H・C・W・支柱）</td></tr>
+  <tr><th>図面</th><td>外構平面図 1/60、南側立面図 1/50、東側立面図・断面図 1/50、詳細図（6か所・1/10〜1/60）、植栽図・植栽リスト 1/60、パース5枚（図面は A3 で計6枚）</td></tr>
+  <tr><th>3D</th><td>ブラウザで回して見る3D（リビングから・庭から・道路から・鳥の目・夕景）</td></tr>
+  <tr><th>納品形式</th><td>PDF（A3）、パースの画像、3D（ブラウザ）</td></tr>
+</table>
+<p class="note">掲載している見本は、対応できる内容の一例として作った提案例です（実在の案件ではありません）。実際のご依頼では、いただいた資料をもとに、内容に合わせて作り込んでお納めします。</p>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>
+(function(){
+var go=document.getElementById('go');
+(function(){
+  go.disabled=true;go.textContent='読みこみ中…';
+  var s=document.createElement('script');s.type='module';s.src='viewer.js?v=1219';
+  s.onerror=function(){go.textContent='3Dを読みこめませんでした。ページを開き直してください';};
+  document.body.appendChild(s);
+})();
+})();
+</script>
+</body></html>
