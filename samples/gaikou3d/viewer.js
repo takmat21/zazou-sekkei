@@ -14,8 +14,8 @@ try { META = await (await fetch('view.json' + V)).json(); } catch (e) { fail('3D
 box.innerHTML = '<div id="stage"><p id="load">3Dを読みこみ中…</p></div>'
   + '<div class="bar" id="bar"></div>'
   + '<p class="hint" id="hint">' + (matchMedia('(pointer: coarse)').matches
-    ? '指を横に動かすと回る／2本指で寄る・ずらす（たてに動かすとページが進みます）'
-    : 'ドラッグで回す／ホイールで寄る／右ドラッグでずらす') + '</p>';
+    ? '指を横に動かすと回る／2本指で寄る・ずらす／下の矢印で歩く（たてに動かすとページが進みます）'
+    : 'ドラッグで回す／ホイールで寄る／右ドラッグでずらす／矢印キー・WASD・下の矢印で歩く') + '</p>';
 const stage = document.getElementById('stage');
 const bar = document.getElementById('bar');
 
@@ -33,7 +33,7 @@ const SKY_DAY = new THREE.Color('#cfdde6'), SKY_DUSK = new THREE.Color('#38405a'
 S.background = SKY_DAY.clone(); S.fog = new THREE.Fog(0xdfe6e8, 30, 95);
 const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 400);
 const ctl = new OrbitControls(cam, R.domElement);
-ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.maxPolarAngle = Math.PI * 0.495; ctl.minDistance = 2; ctl.maxDistance = 80;
+ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.maxPolarAngle = Math.PI * 0.495; ctl.minDistance = 2; ctl.maxDistance = 80; ctl.screenSpacePanning = false;
 R.domElement.style.touchAction = 'pan-y';      // スマホ：縦に動かすとページが進む
 const hemi = new THREE.HemisphereLight(0xeef4ff, 0x7c7462, 1.05); S.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff1dc, 2.4); sun.castShadow = true;
@@ -49,6 +49,33 @@ let glows = [], lamps = [], dusk = false, need = true, ready = false;
 const VIEWS = META.views || [];
 const btns = VIEWS.map((v, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'b'; b.textContent = v.short; b.setAttribute('aria-pressed', 'false'); b.onclick = () => go(i, true); bar.appendChild(b); return b; });
 const bd = document.createElement('button'); bd.type = 'button'; bd.className = 'b ex'; bd.textContent = '夕景'; bd.setAttribute('aria-pressed', 'false'); bd.onclick = () => setDusk(!dusk); bar.appendChild(bd);
+// 歩く（前・後・左・右）：押している間、目と見る先を一緒に動かす
+const mv = {f: 0, r: 0};
+const pad = document.createElement('span'); pad.className = 'walk'; pad.setAttribute('role', 'group'); pad.setAttribute('aria-label', '歩く');
+[['←', 0, -1, '左へ'], ['↑', 1, 0, '前へ'], ['↓', -1, 0, '後ろへ'], ['→', 0, 1, '右へ']].forEach(([t, f, r, lab]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'b mv'; b.textContent = t; b.setAttribute('aria-label', lab);
+  const on = (e) => { e.preventDefault(); mv.f = f; mv.r = r; anim = null; };
+  const off = () => { mv.f = 0; mv.r = 0; };
+  b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+  pad.appendChild(b);
+});
+bar.appendChild(pad);
+const keys = {};
+addEventListener('keydown', (e) => { if (!ready || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; const k = e.key.toLowerCase(); if (['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k) && box.matches(':hover')) { keys[k] = true; anim = null; e.preventDefault(); } });
+addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
+const _fw = new THREE.Vector3(), _rt = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+let tPrev = 0;
+function walk(dt) {
+  let f = mv.f + ((keys.arrowup || keys.w) ? 1 : 0) - ((keys.arrowdown || keys.s) ? 1 : 0);
+  let r = mv.r + ((keys.arrowright || keys.d) ? 1 : 0) - ((keys.arrowleft || keys.a) ? 1 : 0);
+  if (!f && !r) return false;
+  cam.getWorldDirection(_fw); _fw.y = 0; if (_fw.lengthSq() < 1e-6) return false; _fw.normalize();
+  _rt.crossVectors(_fw, _up).normalize();
+  const sp = 2.2 * Math.min(dt, 0.05);              // 1秒に約2.2m
+  const d = _fw.multiplyScalar(f * sp).add(_rt.multiplyScalar(r * sp));
+  cam.position.add(d); ctl.target.add(d); return true;
+}
 let cur = 0, anim = null;
 
 function size() {
@@ -121,6 +148,8 @@ function loop(now) {
     cam.position.lerpVectors(anim.p0, anim.to.p, k); ctl.target.lerpVectors(anim.t0v, anim.to.t, k); cam.fov = anim.f0 + (anim.to.fov - anim.f0) * k; cam.updateProjectionMatrix();
     if (k >= 1) anim = null; need = true;
   }
+  const dt = tPrev ? (now - tPrev) / 1000 : 0; tPrev = now;
+  if (walk(dt)) need = true;
   if (ctl.update()) need = true;
   if (need && ready) { R.render(S, cam); need = false; }   // 動いている間だけ描く（スマホで軽い）
 }
